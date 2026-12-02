@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "installCommand": "echo 'Skip npm install'",
+  "buildCommand": "export PATH=\"$HOME/.cargo/bin:$PATH\" && (command -v cargo >/dev/null 2>&1 || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal) && rustup target add wasm32-unknown-unknown && cargo build --release --target wasm32-unknown-unknown && mkdir -p dist && cp index.html target/wasm32-unknown-unknown/release/neon_vanguard.wasm dist/",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*).wasm",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/wasm"
+        }
+      ]
+    }
+  ]
+}
